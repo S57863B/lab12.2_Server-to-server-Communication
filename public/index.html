@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Grind</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <span class="logo">The Daily Grind</span>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>Good Coffee. Good Company.</h1>
+    <p>Freshly roasted beans, baked in-house pastries, and a warm corner to call your own.</p>
+  </div>
+
+  <!-- Fun Fact of the Day -->
+  <div class="section">
+    <h2>☕ Fun Fact of the Day</h2>
+    <p>Something interesting to think about while your coffee brews.</p>
+
+    <div class="fact-box">
+      <p id="fact-text" class="loading">Fetching today's fact…</p>
+      <button class="btn" id="new-fact-btn">New Fact</button>
+    </div>
+
+    <hr class="divider" />
+
+    <h2>Why We're Here</h2>
+    <p>
+      The Daily Grind opened its doors in 2011 with one simple idea: a neighbourhood café
+      where people actually want to linger. We source our beans from small-batch roasters,
+      pull every espresso by hand, and bake fresh each morning.
+    </p>
+
+    <div class="cols" style="margin-top: 2rem;">
+      <div class="col">
+        <h3>Hours</h3>
+        <p>Mon – Fri: 7 am – 7 pm<br/>Sat – Sun: 8 am – 5 pm</p>
+      </div>
+      <div class="col">
+        <h3>Location</h3>
+        <p>42 Maple Street<br/>Portland, OR 97201</p>
+      </div>
+      <div class="col">
+        <h3>Contact</h3>
+        <p>hello@thedailygrind.com<br/>(503) 555-0182</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 The Daily Grind &mdash; Portland, OR
+  </footer>
+
+  <script>
+    async function fetchFact() {
+      const el = document.getElementById('fact-text');
+      el.textContent = 'Fetching a new fact…';
+      el.className = 'loading';
+      try {
+        const res = await fetch('/api/fun-fact');
+        if (!res.ok) throw new Error('Server error');
+        const data = await res.json();
+        el.textContent = data.fact;
+        el.className = '';
+      } catch (err) {
+        el.textContent = 'Could not load a fact right now. Try again!';
+        el.className = 'error';
+      }
+    }
+
+    document.getElementById('new-fact-btn').addEventListener('click', fetchFact);
+    fetchFact(); // load one on page open
+  </script>
+
+</body>
+</html>
